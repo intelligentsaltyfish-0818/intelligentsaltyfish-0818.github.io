@@ -442,11 +442,17 @@ svg {
 }
 
 .profile-bio {
-  margin: 0;
-  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.84rem;
   color: var(--text-secondary);
-  line-height: 1.85;
+  line-height: 1.82;
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
+}
+
+.profile-bio p {
+  margin: 0;
 }
 
 /* 中间精密垂直分割线 */
