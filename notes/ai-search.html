@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI引论课程笔记 —— 搜索部分（标准搜索 UCS/A*、逻辑与 CSP/SAT、对抗搜索 Minimax/Alpha-Beta、蒙特卡洛树搜索 MCTS）" />
+  <title>AI引论课程笔记 —— 搜索部分 · 智慧小咸鱼</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- KaTeX 数学公式渲染 -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+  />
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+  ></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"
+  ></script>
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/note.css" />
+</head>
+<body class="note-page">
+  <!-- 左边缘 3px 国际克莱因蓝装帧线 -->
+  <div class="bg-edge-bar" aria-hidden="true"></div>
+
+  <!-- 极简深空网格背景 -->
+  <div class="note-bg" aria-hidden="true"></div>
+
+  <!-- 顶部导航条 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html#notes" class="brand" aria-label="返回主页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="brand-fish" viewBox="0 0 28 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M26.5 8 C23.6 3.6 18.2 2.2 12.8 3.2 C10.4 3.7 8.4 5 6.8 6.4 L1.5 2.4 C2.9 4.7 3.7 6.4 4.2 8 C3.7 9.6 2.9 11.3 1.5 13.6 L6.8 9.6 C8.4 11 10.4 12.3 12.8 12.8 C18.2 13.8 23.6 12.4 26.5 8 Z"
+              fill="#FFFFFF"
+            />
+            <circle cx="21.4" cy="7.2" r="1.25" fill="#07090F" />
+          </svg>
+          <span class="brand-mark-dot"></span>
+        </span>
+        <span class="brand-label">
+          <span class="brand-id">INTELLIGENTSALTYFISH</span>
+          <span class="brand-sub">COURSE NOTES</span>
+        </span>
+      </a>
+
+      <div class="note-nav-actions">
+        <a href="../assets/notes/ai-search-notes.pdf" target="_blank" rel="noopener noreferrer" class="note-btn-outline">
+          <span>PDF 原稿</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+        <a href="../index.html#notes" class="nav-github">
+          <span aria-hidden="true">←</span>
+          <span>返回主页</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container note-layout">
+    <!-- 左侧目录导航（桌面端吸顶） -->
+    <aside class="note-toc" aria-label="文章目录">
+      <p class="toc-heading mono-text gold-text">CONTENTS // 目录</p>
+      <nav class="toc-nav">
+        <a href="#lesson-1" class="toc-link"><span class="mono-text gold-text">01</span> 标准搜索：UCS and A*</a>
+        <a href="#lesson-2" class="toc-link"><span class="mono-text gold-text">02</span> 逻辑与 CSP / SAT</a>
+        <a href="#lesson-3" class="toc-link"><span class="mono-text gold-text">03</span> 对抗搜索与剪枝</a>
+        <a href="#lesson-4" class="toc-link"><span class="mono-text gold-text">04</span> 蒙特卡洛树搜索 MCTS</a>
+      </nav>
+    </aside>
+
+    <!-- 正文阅读区 -->
+    <article class="note-article">
+      <header class="article-header">
+        <div class="article-meta">
+          <span class="work-group-title">课程笔记</span>
+          <span class="mono-text muted-text">NOTE.01 · 2026.04 · 4 LESSONS</span>
+        </div>
+        <h1 class="article-title">AI引论课程笔记 —— 搜索部分</h1>
+        <p class="article-lead">
+          涵盖标准图/树搜索（BFS、DFS、UCS、A*）、约束满足问题与布尔可满足性（CSP、AC-3、DPLL、CDCL）、对抗博弈搜索（Minimax、Alpha-Beta 剪枝、Expectimax）以及蒙特卡洛树搜索（UCB 与 MCTS）。
+        </p>
+      </header>
+
+      <!-- =========================================================
+           LESSON 1
+           ========================================================= -->
+      <section class="note-section" id="lesson-1">
+        <div class="lesson-head">
+          <span class="lesson-num mono-text">LESSON 01</span>
+          <h2>标准搜索：UCS and A*</h2>
+        </div>
+
+        <h3>Part 1 · BFS (Breadth First Search) 广度优先搜索</h3>
+        <p>使用数据结构——队列 <code>Queue</code>（特点：先进先出）。</p>
+        <ul>
+          <li><strong>注意：</strong>
+            <ol>
+              <li>（通常情况下）节点在入队时即标记 <code>visited</code></li>
+              <li>节点弹出时：
+                <ul>
+                  <li>先检查 <code>isGoalState(state)</code></li>
+                  <li>再检查 <code>isVisited()</code></li>
+                  <li>最后扩展相邻节点</li>
+                </ul>
+              </li>
+            </ol>
+          </li>
+        </ul>
+
+        <h3>Part 2 · DFS (Depth First Search) 深度优先搜索</h3>
+        <p>使用数据结构——栈 <code>Stack</code>（特点：先进后出）。</p>
+        <ul>
+          <li><strong>注意：</strong>
+            <ol>
+              <li>节点弹出时才标记 <code>visited</code></li>
+              <li>节点弹出时：
+                <ul>
+                  <li>先检查 <code>isGoalState(state)</code></li>
+                  <li>再检查 <code>isVisited()</code></li>
+                  <li>最后扩展相邻节点</li>
+                </ul>
+              </li>
+              <li>大部分时候，DFS 的实现依靠递归中系统自动的栈维护</li>
+            </ol>
+          </li>
+        </ul>
+
+        <h3>Part 3 · UCS (Uniform-cost Search / Dijkstra Search) 一致代价搜索</h3>
+        <p>使用数据结构——优先队列 <code>PriorityQueue</code>（特点：<code>priority</code> 小的先弹出）。</p>
+        <p class="note-callout">
+          <strong>完备性与最优性：</strong>UCS 是在 BFS 基础上的扩展，一定能够确保找到最低 <code>cost</code> 的路径。UCS 找到的解一定是最优解。
+        </p>
+        <ul>
+          <li>节点弹出时才标记 <code>visited</code></li>
+          <li>节点弹出时：
+            <ol>
+              <li>先检查 <code>isGoalState(state)</code>（只有在 <code>goalState</code> 弹出的时候我们才能确信代价最低，搜索才能停止）</li>
+              <li>再检查 <code>isVisited()</code></li>
+              <li>最后扩展相邻节点：
+                <ul>
+                  <li>如果 <code>unvisited</code>，则直接 <code>push()</code> 进入优先队列</li>
+                  <li>如果 <code>isVisited()</code>，则更新最小代价（或者偷懒的做法是直接 <code>push()</code>，因为优先队列弹出的一定是当前最低的 <code>priority</code>，所以代价小的一定先弹出）</li>
+                </ul>
+              </li>
+              <li>提醒：每个 <code>pop</code> 出的节点对应的代价一定是到达当前节点的最小代价</li>
+            </ol>
+          </li>
+          <li>在 UCS 中，<code>priority = cost</code></li>
+          <li>与 DFS 和 BFS 不同的是，UCS 在打包 <code>item</code> 的时候需要包含当前所花代价 <code>cost</code>。同时在 <code>push()</code> 节点时需要将 <code>item</code> 和 <code>priority</code> 一并放入（优先队列 <code>PriorityQueue</code> 的要求）。</li>
+        </ul>
+
+        <h3>Part 4 · A* (A Star Search)</h3>
+        <p>
+          A* 在 UCS 的基础上增加了启发式函数 $h(x)$，能够在 UCS 的基础上节省扩展的节点数和搜索时间。A* 在代码的注意事项上与 UCS 相差不大，只需要注意 <code>item</code> 打包的是 <code>cost</code>（即 $g(x)$），而 <code>push()</code> 时的 <code>priority</code> 则是 $f(x)$。
+        </p>
+
+        <h4>1. A* 的 priority 计算公式</h4>
+        <div class="math-block">$$f(x) = g(x) + h(x)$$</div>
+        <ul>
+          <li>$g(x)$ 表示从起点到当前节点 $x$ 实际已经花费的代价（这是 UCS 关心的）</li>
+          <li>$h(x)$ 表示从当前节点 $x$ 到 <code>goalState</code> 的预估代价（这是贪心搜索所关心的），称为<strong>启发式函数</strong></li>
+          <li>$f(x)$ 表示从起点经过节点 $x$ 到达 <code>goalState</code> 的预估总代价</li>
+        </ul>
+
+        <h4>2. 启发函数的要求</h4>
+        <p><strong>i. 可接受性 (Admissible)</strong></p>
+        <p>
+          为了保证 A* 找到最优解，启发式函数必须是“可接受的（乐观的）”，即<strong>预估的代价永远不能超过实际代价</strong>。即 $h(x)$ 必须满足公式：
+        </p>
+        <div class="math-block">$$0 \le h(x) \le h^*(x)$$</div>
+        <p>（其中 $h^*(x)$ 是实际到终点的完美代价）。在“树搜索”中，可接受性可以保证 A* 的最优性。证明略。</p>
+
+        <p><strong>ii. 一致性 (Consistency)</strong></p>
+        <p>
+          在“图搜索”中会有重复状态（Duplication），导致仅仅满足可接受性的启发函数的预估不够精准。于是，我们提出了比“可接受性”更加苛刻的要求：<strong>一致性</strong>，即预估距离的下降幅度，绝对不能超过你实际迈出的步伐代价。即 $h(x)$ 必须满足：
+        </p>
+        <div class="math-block">$$h(A) - h(C) \le \text{cost}(A \to C)$$</div>
+        <p>一致性带来了一个极好的数学性质：沿着任意路径往“前”走，总估价 $f$ 永远单增！</p>
+        <p class="note-aside">
+          ps：一致性的要求实际上对应了数学中 $K = 1$ 的利普希茨连续（数学，很神奇吧～）<br />
+          在“图搜索”中，一致性可以保证 A* 的最优性。启发式函数在本质上是人类专家根据经验直觉设计出来的，而在这种搜索中我们的 AI 只不过是起到一个计算的用处，还远远谈不上真正的智能。
+        </p>
+      </section>
+
+      <!-- =========================================================
+           LESSON 2
+           ========================================================= -->
+      <section class="note-section" id="lesson-2">
+        <div class="lesson-head">
+          <span class="lesson-num mono-text">LESSON 02</span>
+          <h2>逻辑与 CSP</h2>
+        </div>
+
+        <h3>Part 1 · CSP (Constraint Satisfaction Problem) 约束满足问题</h3>
+        <h4>1. CSP 的描述</h4>
+        <ul>
+          <li><strong>Variables（变量 $X$）</strong>：定义了状态</li>
+          <li><strong>Domains（值域 $D$）</strong>：变量的取值集合</li>
+          <li><strong>Constraints（约束 $C$）</strong>：状态必须满足的约束</li>
+        </ul>
+        <p class="note-aside">八皇后、数独这类问题，都是 CSP！</p>
+
+        <h4>2. 比较：标准搜索问题与 CSP</h4>
+        <ul>
+          <li><strong>标准搜索问题：</strong>
+            <ul>
+              <li>状态是“黑盒”，一般用节点表示（任意数据形式），只能盲目调用 <code>getSuccessors()</code> 来获取下一个节点的状态</li>
+              <li>目标测试可以是任何定义上的状态方程</li>
+            </ul>
+          </li>
+          <li><strong>约束满足问题 (CSP)：</strong>
+            <ul>
+              <li>一类特殊的搜索问题</li>
+              <li>算法知道所有的变量和限制，可以做结构化推理</li>
+            </ul>
+          </li>
+        </ul>
+        <p class="note-aside">相比于标准搜索，CSP 更正式，可以应用比标准搜索更强大的通用算法！</p>
+
+        <h4>3. 核心工具：约束图 (Constraint Graph)</h4>
+        <p>节点 = 变量，边 = 约束关系。</p>
+
+        <h4>4. CSP 的求解</h4>
+        <p><strong>i. 通用解法：回溯搜索 (Backtracking Search)</strong> — 基础是深搜 DFS（但是太“盲目”！）</p>
+        <ul>
+          <li>改进 1：每一层只赋值一个未赋值的变量，不考虑顺序</li>
+          <li>改进 2：每一步都考虑约束条件，进行剪枝，违反约束则失败</li>
+        </ul>
+
+        <p><strong>ii. 回溯搜索的优化：</strong></p>
+        <ul>
+          <li><strong>Ordering（如何选择变量和值）</strong>
+            <ul>
+              <li><strong>MRV (Minimum Remaining Value) 最小剩余值启发（又称最多约束变量）</strong>：选择约束最多 / 还有最少选择的变量</li>
+              <li><strong>LCV (Least Constraining Value) 带来最少约束启发</strong>：选择的取值要给剩下的变量留下最多的可能的值</li>
+            </ul>
+          </li>
+          <li><strong>Filtering（如何提前预判死局）</strong>
+            <ul>
+              <li><strong>思想：约束传播 (Constraint Propagation)</strong> — 当某个变量的选项变少了，立刻利用约束条件，把跟它有关系的变量的冲突值划掉</li>
+              <li><strong>初级手段：FC (Forward Checking) 提前检查</strong> — 在赋值之后，只检查直接相邻节点备选池里的冲突值</li>
+              <li><strong>目标状态：弧一致性 (Arc Consistency)</strong> — 一条边 $X \to Y$ 是一致的：如果对于 $X$ 的备选池里的每一个值，$Y$ 的备选池里都有至少一个值能跟它配对不冲突。当整个图里的所有边都满足，则称这个图达到了“弧一致性”</li>
+              <li><strong>终极手段：AC-3 算法</strong> — 为了保证达成图的弧一致性，最经典的算法。策略：每一次删减某个变量的备选池，都要连环检查周边关联边的边一致性</li>
+            </ul>
+          </li>
+        </ul>
+        <p class="note-aside">
+          但是，AC-3 不是万能的！边一致性只能看到“两个节点”之间的关系，无法察觉出全局的、死循环的矛盾。要想在赋值之前就找出所有可能的死局，在数学上证明是 NP-hard（非确定性多项式困难）的，所以我们使用 AC-3 是基于效率和效果的妥协！
+        </p>
+
+        <h3>Part 2 · SAT 问题 (Boolean Satisfiability Problem) 布尔可满足性问题</h3>
+        <p><strong>1. SAT 问题：</strong>是否存在一种布尔赋值组合，使所有的逻辑约束都能被满足。所有的 CSP 都能被翻译成 SAT 问题，而 SAT 问题具有更高效的解法。</p>
+        <p><strong>2. 标准格式：CNF (Conjunctive Normal Form) 合取范式</strong></p>
+        <div class="math-block">$$(A \lor B) \land (\neg A \lor C)$$</div>
+        <p>即：每一个括号称为一个子句，子句内部全为“或 ($\lor$)”，子句之间全为“与 ($\land$)”。CNF 是 SAT 求解器最喜欢的工业标准格式。</p>
+
+        <h4>3. SAT 的求解算法</h4>
+        <p><strong>i. DPLL 算法 (Davis-Putnam-Logemann-Loveland)</strong></p>
+        <p>策略：在 DFS 中依次设置每个变量的值，当子句为假时回溯。</p>
+        <ul>
+          <li><strong>单字符传递 (Unit Propagation)</strong>：当某个子句只剩下一个字符，对这个变量赋值使子句为真</li>
+          <li><strong>布尔约束传递 (Boolean Constraint Propagation, BCP)</strong>：重复使用单字符传递，直到无法使用</li>
+        </ul>
+
+        <p><strong>ii. CDCL 算法 (Conflict-Driven Clause Learning) 矛盾指引的子句学习算法</strong></p>
+        <p><code>CDCL = DPLL + 子句学习</code></p>
+        <ul>
+          <li><strong>a. 基本工具：隐含图 (Implication Graph)</strong> — 对于 SAT 的搜索树，我们有两种赋值方式：手动赋值 &amp; 由 BCP 产生的赋值。隐含图构建赋值的层级顺序，由 BCP 推出的是同一层级，边上标出由哪个子句推出。</li>
+        </ul>
+
+        <!-- 隐含图矢量示意 -->
+        <figure class="note-figure">
+          <svg viewBox="0 0 560 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CDCL 隐含图示例">
+            <defs>
+              <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0 1 L10 5 L0 9 Z" fill="#7FA9FF" />
+              </marker>
+            </defs>
+            <!-- 节点框 -->
+            <g font-family="'JetBrains Mono', monospace" font-size="12" fill="#F3F5FA" text-anchor="middle">
+              <rect x="64" y="20" width="132" height="38" fill="#111727" stroke="#C8B080" stroke-width="1.2" />
+              <text x="130" y="43">x1 = T @1</text>
+
+              <rect x="278" y="20" width="132" height="38" fill="#111727" stroke="#C8B080" stroke-width="1.2" />
+              <text x="344" y="43">x2 = T @2</text>
+
+              <rect x="242" y="104" width="132" height="38" fill="#111727" stroke="#3B76FF" stroke-width="1.2" />
+              <text x="308" y="127">x5 = T @2</text>
+
+              <rect x="112" y="190" width="132" height="38" fill="#111727" stroke="#3B76FF" stroke-width="1.2" />
+              <text x="178" y="213">x6 = T @2</text>
+
+              <rect x="296" y="190" width="132" height="38" fill="#111727" stroke="#3B76FF" stroke-width="1.2" />
+              <text x="362" y="213">x7 = T @2</text>
+
+              <rect x="112" y="268" width="132" height="38" fill="#0038D8" fill-opacity="0.32" stroke="#E2CE9F" stroke-width="1.4" />
+              <text x="178" y="291" fill="#E2CE9F">κ @2 (冲突)</text>
+            </g>
+
+            <!-- 推理边 -->
+            <g stroke="#7FA9FF" stroke-width="1.2" marker-end="url(#arrow-blue)">
+              <path d="M168 58 L168 72 L286 72 L286 102" />
+              <path d="M344 58 L344 102" />
+              <path d="M130 58 L130 188" />
+              <path d="M286 142 L286 164 L204 164 L204 188" />
+              <path d="M336 142 L336 164 L362 164 L362 188" />
+              <path d="M90 58 L90 248 L142 248 L142 266" />
+              <path d="M178 228 L178 266" />
+              <path d="M362 228 L362 248 L214 248 L214 266" />
+            </g>
+
+            <!-- 子句标注 -->
+            <g font-family="'JetBrains Mono', monospace" font-size="11" fill="#C8B080">
+              <text x="260" y="92">c5</text>
+              <text x="352" y="84">c5</text>
+              <text x="137" y="128">c2</text>
+              <text x="234" y="158">c2</text>
+              <text x="368" y="158">c3</text>
+              <text x="70" y="168">c4</text>
+              <text x="186" y="252">c4</text>
+              <text x="292" y="242">c4</text>
+            </g>
+          </svg>
+          <figcaption>Fig. 01 · 隐含图 (Implication Graph) 推导与冲突节点 $\kappa$@2 示意</figcaption>
+        </figure>
+
+        <ul>
+          <li><strong>b. 子句学习 (Clause Learning)</strong> — 当导出矛盾时，将隐含图一分为二，所有自行赋值的节点在同一侧，矛盾节点在另一侧，观察所有处于非矛盾区且有边直接传到矛盾区的节点，它们就是导致矛盾的原因：它们不能被同时满足！这就学到了新的子句，我们希望学到的子句越多越哈皮，最后回溯。</li>
+        </ul>
+
+        <p class="note-aside">
+          如何用 SAT 做规划？把时间当成变量！在每个时间点，写一堆逻辑公式：比如“$T=1$ 时在坐标 A 采取了动作向右，$T=2$ 时必须在坐标 B”，一直推下去，找到有解的第一个 $T$ 就是最短时间！
+        </p>
+      </section>
+
+      <!-- =========================================================
+           LESSON 3
+           ========================================================= -->
+      <section class="note-section" id="lesson-3">
+        <div class="lesson-head">
+          <span class="lesson-num mono-text">LESSON 03</span>
+          <h2>对抗搜索</h2>
+        </div>
+
+        <h3>Part 1 · 博弈搜索与 Minimax 策略</h3>
+        <h4>1. 博弈范式</h4>
+        <ul>
+          <li>确定性 (Deterministic) &amp; 随机性 (Stochastic)。对于具有最终效用的确定性博弈，一个可行的问题建模：
+            <ul>
+              <li>状态 $S$</li>
+              <li>博弈主体 $P = \{1 \dots N\}$</li>
+              <li>行动 $A$</li>
+              <li>转移方程 $S \times A \to S$</li>
+              <li>结束测试 $S \to \{t, f\}$</li>
+              <li>最终效用 $S \times P \to \mathbb{R}$</li>
+              <li>策略（应对方案）$S \to A$</li>
+            </ul>
+          </li>
+          <li>智能体数量</li>
+          <li>零和博弈 (Zero-Sum) &amp; 非零和博弈 — 零和博弈是对抗的、完全竞争的</li>
+          <li>完美信息博弈 (Perfect Information) &amp; 不完美信息博弈</li>
+        </ul>
+
+        <h4>2. Minimax 策略（极小化极大算法）</h4>
+        <p>在博弈搜索中，我们不再最小化代价（cost），而是最大化智能体的<strong>效用（utility）</strong>！状态价值是从该状态出发可能获得的最大最终效用：</p>
+        <ul>
+          <li>中间状态：$V(s) = \max_{s' \in \text{children}} V(s')$</li>
+          <li>终止状态：$V(s) = \text{known}$</li>
+          <li><strong>注意：</strong>
+            <ol>
+              <li>确定性零和博弈，己方最优时对方最差，即认为对手总会选择最小化己方得分的动作，己方总会选择最大化己方得分的动作</li>
+              <li>玩家轮流行动</li>
+              <li>递归计算每个节点的极大极小价值（假设对手是理性的，即总是努力达到最优）：对于 MAX 节点，取最大分数；对于 MIN 节点，取最小分数</li>
+            </ol>
+          </li>
+        </ul>
+
+<pre><code>def value(state):
+    if the state is a terminal state: return its utility
+    if the state is MAX: return max_value(state)
+    if the state is MIN: return min_value(state)
+
+def max_value(state):
+    initialize v = -∞
+    for each successor of state:
+        v = max(v, value(successor))
+    return v
+
+def min_value(state):
+    initialize v = +∞
+    for each successor of state:
+        v = min(v, value(successor))
+    return v</code></pre>
+
+        <p>
+          注：Minimax 搜索的效率与 DFS 一致，即时间复杂度 $O(b^m)$，空间复杂度 $O(bm)$。然而 $O(b^m)$ 的时间开销太大了！当 $m$ 增加时所需时间指数倍增长，于是我们需要“剪枝”来减少要探索的情况。
+        </p>
+
+        <h3>Part 2 · Alpha-Beta 剪枝</h3>
+        <p>Alpha-Beta 剪枝是针对 Minimax 算法的搜索剪枝。</p>
+        <h4>方法（软失败）</h4>
+        <ol>
+          <li>搜索时维护两个变量 $\alpha$ 和 $\beta$，分别表示局面进行到该节点时，考虑所有已经搜索过的节点，Alpha 玩家（寻求最大分数的一方）和 Beta 玩家（寻求最小分数的一方）能够保证取得的分数的下界和上界。</li>
+          <li>开始时在根节点处，令 $\alpha = -\infty, \beta = +\infty$，向下搜索时需要一并下传两者的信息。</li>
+          <li>每次搜索完子节点之后需要更新当前节点处的信息：对于 MAX 节点，Alpha 玩家用子节点 $v$ 来提高分数下界 $\alpha$；而在 MIN 节点，Beta 玩家用 $v$ 来限制对方的分数上界 $\beta$。</li>
+          <li>若某次搜索后，该节点处有 $v \ge \beta$（MAX 节点）或者 $v \le \alpha$（MIN 节点），则该节点一定不可能出现在一次对弈中，此时该节点的剩余分支不必继续搜索，可以直接裁剪。</li>
+          <li>软失败策略中，$\alpha$ 和 $\beta$ 只向下继承而不向上传递，我们只用子节点的 $v$ 值来更新该节点的 $\alpha$ 或 $\beta$。</li>
+        </ol>
+        <p class="note-aside">
+          注：另一种 Alpha-Beta 剪枝方式——<strong>硬失败</strong>，不保留子节点的 $v$，而是直接传回 $\beta \to \alpha$（MAX 节点）和 $\alpha \to \beta$（MIN 节点）。
+        </p>
+
+        <h4>软失败策略的实现代码</h4>
+<pre><code>def value(state, alpha, beta):
+    if the state is a terminal state: return its utility
+    if the state is MAX: return max_value(state, alpha, beta)
+    if the state is MIN: return min_value(state, alpha, beta)
+
+def max_value(state, alpha, beta):
+    initialize v = -∞
+    for each successor of state:
+        v = max(v, value(successor, alpha, beta))
+        if v &gt;= beta: return v  # 不可能到达的节点，无需再搜
+        alpha = max(alpha, v)
+    return v
+
+def min_value(state, alpha, beta):
+    initialize v = +∞
+    for each successor of state:
+        v = min(v, value(successor, alpha, beta))
+        if v &lt;= alpha: return v  # 不可能到达的节点，无需再搜
+        beta = min(beta, v)
+    return v</code></pre>
+
+        <div class="note-callout">
+          <strong>硬失败 vs 软失败：</strong><br />
+          • <strong>硬失败</strong>：代码极其精简，少定义了一个 <code>best_v</code> 变量，逻辑上非常干脆。<br />
+          • <strong>软失败</strong>：保留了“真实评估信息”，便于后续储存已搜索过的数值。
+        </div>
+
+        <h4>估值函数</h4>
+        <p>
+          针对现实中的博弈，我们通常不可能走到叶节点，即搜索只能在有限深度中进行。此时对于非叶节点，需要将“终态效用”替换为“估值函数”。Minimax 搜索不再具有最优性保证，且搜索的层数越多，估价函数对结果的影响就越小。
+        </p>
+
+        <h3>Part 3 · 期望最大化搜索 (Expectimax)</h3>
+        <p>当博弈是随机的时，我们选择的价值应该反映平均情况（期望最大化），而不是最坏情况（极小）结果：</p>
+        <ul>
+          <li>MAX 节点与 Minimax 搜索相同</li>
+          <li>概率节点类似 MIN 节点，但计算各种情况的预期效用（加权平均）</li>
+        </ul>
+      </section>
+
+      <!-- =========================================================
+           LESSON 4
+           ========================================================= -->
+      <section class="note-section" id="lesson-4">
+        <div class="lesson-head">
+          <span class="lesson-num mono-text">LESSON 04</span>
+          <h2>蒙特卡洛树搜索 (MCTS)</h2>
+        </div>
+
+        <h3>Part 1 · 蒙特卡洛方法估值 (Monte Carlo Evaluation)</h3>
+        <p>
+          面对更加复杂的博弈，传统 Minimax 不仅状态空间极大（难以搜到底），而且很难人工写出靠谱的估值函数（利用机器学习能让我们写出更好的估值函数），我们需要找到面对复杂博弈更好的估值方法。
+        </p>
+        <ul>
+          <li><strong>核心思想：</strong>利用大规模随机抽样来近似问题的解（e.g. 估计圆周率）</li>
+          <li><strong>性质：</strong>次数越多越准确；估计的准确度与样本方差有关</li>
+          <li><strong>博弈中的策略：</strong>从某一状态开始随机对各种可能抽样，一直继续直到分出胜负，重复多次，将平均胜率作为当前状态的估值</li>
+        </ul>
+        <p class="note-aside">
+          然而，纯随机抽样效率很低，因为在每一个状态中，只有很少的几个动作是高价值的。
+        </p>
+
+        <h3>Part 2 · 平衡抽样的不确定性：最大置信 UCB (Upper Confidence Bound)</h3>
+        <p>在抽样中，我们希望平衡两种策略：<strong>“利用 (Exploitation)”</strong>（选择当前胜率最高的）与<strong>“探索 (Exploration)”</strong>（尝试没怎么试过的潜力股）。</p>
+        <ul>
+          <li>$k$：动作的数量</li>
+          <li>$q_*(a)$：动作 $a$ 的真实价值</li>
+          <li>$Q_t(a)$：在时间 $t$ 的时候，对动作 $a$ 的估值</li>
+          <li>$N_t(a)$：在时间 $t$ 之前，动作 $a$ 被选中的次数</li>
+          <li>$R_t$：在时间 $t$ 得到的价值；$A_t$：在时间 $t$ 采取的动作</li>
+        </ul>
+
+        <h4>1. 基础策略：$\epsilon$-greedy 贪心估值</h4>
+        <div class="math-block">$$Q_{t+1}(a) = \begin{cases} \dfrac{1}{N_t(a)}\sum_{\tau=0}^{t} R_\tau, &amp; N_t(a) &gt; 0 \\ 0, &amp; N_t(a) = 0 \end{cases}$$</div>
+        <ul>
+          <li>以 $1 - \epsilon$ 的概率：选当前最优</li>
+          <li>以 $\epsilon$ 的概率：随机选一个不是最优的</li>
+        </ul>
+        <p class="note-aside">局限性：$\epsilon$-greedy 强制对所有非最优动作一视同仁！如果我们能更多地尝试更有希望成为最优的动作，算法效率将会更高！</p>
+
+        <h4>2. 最大置信 UCB (Upper Confidence Bound)</h4>
+        <p>尝试次数越多估值越准，也即我们对尝试次数少的估计信任不足（需要探索）。算法应该平衡两个维度：<strong>估值的大小</strong>与<strong>次数的多少</strong>：</p>
+        <div class="math-block">$$A_{t+1} = \arg\max_a \left[ Q_t(a) + c \sqrt{\frac{\ln t}{N_t(a)}} \right]$$</div>
+        <ul>
+          <li>$\arg$：argument，是从值到选择哪个变量的映射，公式得到的是一个行动而不是具体的值</li>
+          <li>$c$：超参数，平衡估值和信任度对决策的影响。值越大越倾向于探索新的潜力股，值越小越倾向于利用已有最优解</li>
+          <li>$Q_t(a)$：该动作的当前平均胜率，代表<strong>利用</strong>，反映了现在的估值</li>
+          <li>$\sqrt{\frac{\ln t}{N_t(a)}}$：分母 $N_t(a)$ 越小加分越大，代表<strong>探索</strong>；分子 $\ln t$ 代表探索的好奇心，随总尝试次数增加缓慢增长但逐渐克制，防止无限盲目探索，反映了对当前估值的确信度</li>
+        </ul>
+
+        <h3>Part 3 · 蒙特卡洛树搜索 MCTS</h3>
+        <p>用 UCB 对随机抽样的评估改进蒙特卡洛方法的纯随机抽样，就构建了蒙特卡洛搜索树。其核心四步实现：</p>
+        <ol>
+          <li><strong>选择 (Selection)</strong>：从根节点出发，在已扩展的节点中利用 UCB 公式交替为我方和对手挑选最优分支，直到走到一个有未探索动作的节点。</li>
+          <li><strong>扩展 (Expansion)</strong>：在未探索的动作中选一个，作为新叶子增加到搜索树上（单子节点扩展常用 / 全子节点扩展）。</li>
+          <li><strong>模拟 (Simulation / Rollout)</strong>：模拟过程的动作可能是完全随机的，也可能使用某种计算加权随机性；实际中通常设置最大步数后返回启发值。<em>这一部分不涉及 UCB。</em></li>
+          <li><strong>回溯 (Backpropagation)</strong>：沿着刚才扩展—模拟的路径原路返回，将路径上所有节点的访问次数 $N$ 增加 1，胜利次数 $W$ 更新，把结果存下来再用，接着进行下一次选择。</li>
+        </ol>
+        <p class="note-callout">
+          <strong>注意：</strong>最终决策时，不看各个选择的 UCB 分数，而是直接选择根节点下<strong>访问次数最多</strong>的那个动作作为最终走法！
+        </p>
+      </section>
+
+      <footer class="article-footer">
+        <a href="../index.html#notes" class="footnote-link">← 返回主页笔记列表</a>
+        <a href="../assets/notes/ai-search-notes.pdf" target="_blank" rel="noopener noreferrer" class="footnote-link">查看 / 下载 PDF 原稿 ↓</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

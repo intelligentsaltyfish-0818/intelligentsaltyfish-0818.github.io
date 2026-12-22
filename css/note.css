@@ -1,0 +1,315 @@
+/* ==========================================================================
+   独立笔记阅读页样式（延续深空墨黑 × 克莱因蓝 × 香槟金视觉体系）
+   ========================================================================== */
+
+.note-page {
+  height: auto;
+  min-height: 100dvh;
+}
+
+.note-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--obsidian);
+  background-image:
+    radial-gradient(ellipse 60% 40% at 80% 0%, rgba(0, 56, 216, 0.14) 0%, transparent 70%),
+    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 32px 32px;
+}
+
+.note-nav-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.note-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border: 1px solid rgba(200, 176, 128, 0.45);
+  color: var(--gold-light);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  transition: background-color 0.24s var(--ease-architectural), color 0.24s var(--ease-architectural);
+}
+
+.note-btn-outline:hover {
+  background-color: var(--gold);
+  color: var(--obsidian);
+}
+
+/* 双栏阅读骨架：左侧精炼目录 + 右侧宽敞正文 */
+.note-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 68px);
+  padding-block: clamp(44px, 6vw, 72px) 96px;
+  align-items: start;
+}
+
+.note-toc {
+  position: sticky;
+  top: 92px;
+  padding-right: 20px;
+  border-right: 1px solid var(--border);
+}
+
+.toc-heading {
+  margin: 0 0 16px;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+}
+
+.toc-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toc-link {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  padding: 4px 0;
+  transition: color 0.22s var(--ease-architectural), transform 0.22s var(--ease-architectural);
+}
+
+.toc-link:hover {
+  color: #FFFFFF;
+  transform: translateX(3px);
+}
+
+/* 正文容器 */
+.note-article {
+  max-width: 780px;
+  min-width: 0;
+}
+
+.article-header {
+  padding-bottom: 28px;
+  margin-bottom: 42px;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.article-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.article-title {
+  margin: 0 0 14px;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  color: #FFFFFF;
+}
+
+.article-lead {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  line-height: 1.85;
+}
+
+/* 章节样式 */
+.note-section {
+  scroll-margin-top: 84px;
+  padding-bottom: 42px;
+  margin-bottom: 42px;
+  border-bottom: 1px solid var(--border);
+}
+
+.note-section:last-of-type {
+  border-bottom: none;
+  margin-bottom: 24px;
+}
+
+.lesson-head {
+  margin-bottom: 24px;
+}
+
+.lesson-num {
+  display: inline-block;
+  color: var(--gold-light);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  margin-bottom: 6px;
+}
+
+.note-article h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+  font-weight: 600;
+  color: #FFFFFF;
+  line-height: 1.3;
+}
+
+.note-article h3 {
+  margin: 30px 0 12px;
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 600;
+  color: #9BC0FF;
+  line-height: 1.35;
+}
+
+.note-article h4 {
+  margin: 22px 0 10px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--gold-light);
+}
+
+.note-article p {
+  margin: 0 0 14px;
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+  line-height: 1.85;
+}
+
+.note-article strong {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.note-article ul,
+.note-article ol {
+  margin: 0 0 16px;
+  padding-left: 1.35em;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.85;
+}
+
+.note-article li {
+  margin-bottom: 6px;
+}
+
+.note-article li > ul,
+.note-article li > ol {
+  margin-top: 6px;
+  margin-bottom: 6px;
+}
+
+/* 行内代码与代码块 */
+.note-article code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  padding: 1px 6px;
+  background-color: rgba(59, 118, 255, 0.14);
+  border: 1px solid rgba(59, 118, 255, 0.28);
+  color: #C4D8FF;
+}
+
+.note-article pre {
+  margin: 18px 0 22px;
+  padding: 18px 22px;
+  background-color: #0B0F1A;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--klein-bright);
+  overflow-x: auto;
+}
+
+.note-article pre code {
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 0.84rem;
+  line-height: 1.72;
+  color: #DCE6F7;
+}
+
+/* 重点提示与随笔注记 */
+.note-callout {
+  padding: 14px 18px;
+  background-color: rgba(0, 56, 216, 0.12);
+  border-left: 2px solid var(--klein-bright);
+  color: #DCE5F8 !important;
+}
+
+.note-aside {
+  padding: 12px 16px;
+  background-color: rgba(200, 176, 128, 0.08);
+  border-left: 2px solid var(--gold);
+  font-style: italic;
+  color: #D2C5A8 !important;
+}
+
+/* 数学公式块 */
+.math-block {
+  margin: 16px 0 18px;
+  padding: 14px 18px;
+  background-color: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  text-align: center;
+  color: #FFFFFF;
+}
+
+.katex {
+  color: #F3F5FA;
+}
+
+/* 图示框 */
+.note-figure {
+  margin: 22px 0 26px;
+  padding: 20px;
+  background-color: rgba(12, 16, 27, 0.82);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.note-figure svg {
+  margin-inline: auto;
+  max-width: 520px;
+  width: 100%;
+}
+
+.note-figure figcaption {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+/* 底部导航 */
+.article-footer {
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+@media (max-width: 880px) {
+  .note-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-block: 32px 64px;
+  }
+
+  .note-toc {
+    position: static;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding-right: 0;
+    padding-bottom: 20px;
+  }
+}

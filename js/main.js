@@ -37,6 +37,12 @@ function initShowcaseTabs() {
       activateTab(btn.dataset.tab);
     });
   });
+
+  // 支持从笔记详情页返回 #notes / #gallery / #projects 时自动定位到对应标签
+  const initialHash = window.location.hash.replace("#", "");
+  if (["projects", "notes", "gallery"].includes(initialHash)) {
+    activateTab(initialHash);
+  }
 }
 
 /* 2. 笔记与作品详情预览弹窗 */
