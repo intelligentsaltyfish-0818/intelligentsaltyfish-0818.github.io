@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="智慧小咸鱼 (intelligentsaltyfish) — 北京大学计算机系本科生个人主页，展示个人项目、技术笔记、随笔与绘画作品集。" />
+  <title>智慧小咸鱼 · intelligentsaltyfish</title>
+
+  <!-- 字体引入：质感衬线体 + 等宽标签体 + 清晰无衬线正文（CSS 内置高质量本地回退字体） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 左边缘 3px 国际克莱因蓝装帧线（贯通全屏） -->
+  <div class="bg-edge-bar" aria-hidden="true"></div>
+
+  <!-- 纯正 2D 平面构成背景层：黑白网点拼贴底版 + 1:1 像素锁定的高清矢量构成图 + 柔焦阅读暗幕 -->
+  <div class="bg-architecture" aria-hidden="true">
+    <!-- 2160x1440 网点拓印拼贴底图（黑白星体、克莱因蓝硬边圆、右上裁切方块、底部黑白雪山） -->
+    <img class="bg-collage" src="assets/bg-graphic.png" alt="" />
+
+    <!-- 1:1 同坐标系 (2160x1440) 瑞士平面矢量构成层：网格、轨道、白框、硬边飞鸟剪影、四角星芒 -->
+    <svg
+      class="bg-vector"
+      viewBox="0 0 2160 1440"
+      preserveAspectRatio="xMidYMid slice"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <!-- 1. 严格瑞士数学网格（180px 模数） -->
+      <g stroke="#FFFFFF" stroke-opacity="0.065" stroke-width="1">
+        <line x1="180" y1="0" x2="180" y2="1440" />
+        <line x1="360" y1="0" x2="360" y2="1440" />
+        <line x1="540" y1="0" x2="540" y2="1440" />
+        <line x1="720" y1="0" x2="720" y2="1440" />
+        <line x1="900" y1="0" x2="900" y2="1440" />
+        <line x1="1080" y1="0" x2="1080" y2="1440" />
+        <line x1="1260" y1="0" x2="1260" y2="1440" />
+        <line x1="1440" y1="0" x2="1440" y2="1440" />
+        <line x1="1620" y1="0" x2="1620" y2="1440" />
+        <line x1="1800" y1="0" x2="1800" y2="1440" />
+        <line x1="1980" y1="0" x2="1980" y2="1440" />
+
+        <line x1="0" y1="180" x2="2160" y2="180" />
+        <line x1="0" y1="360" x2="2160" y2="360" />
+        <line x1="0" y1="540" x2="2160" y2="540" />
+        <line x1="0" y1="720" x2="2160" y2="720" />
+        <line x1="0" y1="900" x2="2160" y2="900" />
+        <line x1="0" y1="1080" x2="2160" y2="1080" />
+        <line x1="0" y1="1260" x2="2160" y2="1260" />
+      </g>
+
+      <!-- 网格交点精密十字 + -->
+      <g stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="1.2">
+        <path d="M174 180 h12 M180 174 v12" />
+        <path d="M714 180 h12 M720 174 v12" />
+        <path d="M1254 180 h12 M1260 174 v12" />
+        <path d="M1974 540 h12 M1980 534 v12" />
+        <path d="M894 1080 h12 M900 1074 v12" />
+        <path d="M1434 1080 h12 M1440 1074 v12" />
+      </g>
+
+      <!-- 2. 左上微弱建筑制图轮廓线（致敬 Space Chapter I 左侧白线建筑） -->
+      <g stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1">
+        <rect x="44" y="138" width="96" height="256" />
+        <rect x="60" y="168" width="64" height="68" />
+        <rect x="60" y="254" width="64" height="114" />
+        <line x1="44" y1="202" x2="140" y2="202" />
+        <line x1="92" y1="138" x2="92" y2="394" />
+        <rect x="140" y="210" width="40" height="184" stroke-dasharray="4 5" />
+      </g>
+
+      <!-- 3. 精准锁定左侧网点星体 (464, 698, r=353) 与克莱因蓝圆 (594, 497, r=166) 的轨道构成 -->
+      <circle cx="464" cy="698" r="353" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1.3" />
+      <circle cx="464" cy="698" r="434" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1.4" stroke-dasharray="10 12" />
+      <circle cx="594" cy="497" r="166" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.2" />
+
+      <!-- 交错倾斜椭圆轨道与微刻度 -->
+      <ellipse
+        cx="464"
+        cy="698"
+        rx="486"
+        ry="150"
+        transform="rotate(-21 464 698)"
+        stroke="#FFFFFF"
+        stroke-opacity="0.38"
+        stroke-width="1.3"
+      />
+      <ellipse
+        cx="464"
+        cy="698"
+        rx="452"
+        ry="184"
+        transform="rotate(14 464 698)"
+        stroke="#FFFFFF"
+        stroke-opacity="0.24"
+        stroke-width="1.1"
+      />
+      <circle cx="292" cy="300" r="64" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.2" />
+      <circle cx="770" cy="868" r="24" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="1.3" />
+      <circle cx="144" cy="832" r="14" stroke="#C8B080" stroke-opacity="0.6" stroke-width="1.3" />
+
+      <!-- 贯通左右两端的克莱因蓝长虚线轨 -->
+      <ellipse
+        cx="1120"
+        cy="540"
+        rx="820"
+        ry="245"
+        transform="rotate(-17 1120 540)"
+        stroke="#2B62FF"
+        stroke-opacity="0.32"
+        stroke-width="1.3"
+        stroke-dasharray="7 9"
+      />
+
+      <!-- 4. 右上角拼贴白线裁切框（与底图 4 块黑白网点方块严格交错锁定，致敬「举目无途」） -->
+      <g stroke="#FFFFFF" stroke-width="1.4">
+        <rect x="1608" y="196" width="126" height="126" stroke-opacity="0.65" />
+        <rect x="1704" y="276" width="162" height="162" stroke-opacity="0.78" />
+        <rect x="1916" y="214" width="88" height="88" stroke-opacity="0.58" />
+        <rect x="1544" y="344" width="72" height="72" stroke-opacity="0.55" />
+        <!-- 额外悬空纯白细线框，制造强烈的平面拼贴层叠张力 -->
+        <rect x="1584" y="236" width="166" height="156" stroke-opacity="0.35" />
+        <rect x="1760" y="212" width="144" height="144" stroke-opacity="0.32" />
+        <rect x="1834" y="362" width="86" height="86" stroke-opacity="0.28" stroke-dasharray="4 4" />
+      </g>
+
+      <!-- 5. 右上角：硬边纯色平涂克莱因蓝小鱼剪影（流线燕尾造型，游过黑白拼贴方块） -->
+      <g transform="translate(1605, 338) rotate(-24) scale(1.18)">
+        <path
+          d="M210 50 C190 26 152 18 114 23 Q98 11 82 7 Q92 17 94 27 C74 32 58 39 46 45 Q24 22 4 14 Q20 34 28 50 Q20 66 4 86 Q24 78 46 55 C60 62 78 70 104 75 Q95 84 86 90 Q106 86 124 76 C160 76 192 67 210 50 Z"
+          fill="#0D4BFF"
+        />
+        <circle cx="182" cy="45" r="3.4" fill="#06070B" />
+      </g>
+      <!-- 伴游的两尾迷你克莱因蓝小鱼（沿轨道尾随） -->
+      <g transform="translate(1515, 396) rotate(-20) scale(0.34)">
+        <path
+          d="M210 50 C190 26 152 18 114 23 Q98 11 82 7 Q92 17 94 27 C74 32 58 39 46 45 Q24 22 4 14 Q20 34 28 50 Q20 66 4 86 Q24 78 46 55 C60 62 78 70 104 75 Q95 84 86 90 Q106 86 124 76 C160 76 192 67 210 50 Z"
+          fill="#2B62FF"
+        />
+      </g>
+      <g transform="translate(1456, 434) rotate(-16) scale(0.22)">
+        <path
+          d="M210 50 C190 26 152 18 114 23 Q98 11 82 7 Q92 17 94 27 C74 32 58 39 46 45 Q24 22 4 14 Q20 34 28 50 Q20 66 4 86 Q24 78 46 55 C60 62 78 70 104 75 Q95 84 86 90 Q106 86 124 76 C160 76 192 67 210 50 Z"
+          fill="#3B76FF"
+          fill-opacity="0.85"
+        />
+      </g>
+
+      <!-- 6. 右下雪山上方：纯白 1.8px 线框小鱼轮廓（反向朝左上回游，与右上蓝鱼形成呼应） -->
+      <circle cx="1792" cy="1126" r="168" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.2" />
+      <circle cx="1792" cy="1126" r="214" stroke="#2B62FF" stroke-opacity="0.4" stroke-width="1.2" stroke-dasharray="5 7" />
+      <line x1="1588" y1="1264" x2="2088" y2="854" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1.2" />
+      <g transform="translate(1902, 1106) rotate(14) scale(-1.06, 1.06)">
+        <path
+          d="M210 50 C190 26 152 18 114 23 Q98 11 82 7 Q92 17 94 27 C74 32 58 39 46 45 Q24 22 4 14 Q20 34 28 50 Q20 66 4 86 Q24 78 46 55 C60 62 78 70 104 75 Q95 84 86 90 Q106 86 124 76 C160 76 192 67 210 50 Z"
+          stroke="#FFFFFF"
+          stroke-opacity="0.78"
+          stroke-width="1.9"
+          fill="none"
+        />
+        <circle cx="182" cy="45" r="3" stroke="#FFFFFF" stroke-opacity="0.78" stroke-width="1.5" fill="none" />
+      </g>
+
+      <!-- 7. 硬边平涂几何四角星芒 ✦（实心克莱因蓝 + 纯白 + 香槟金） -->
+      <path
+        d="M1856 112 Q1856 178 1922 178 Q1856 178 1856 244 Q1856 178 1790 178 Q1856 178 1856 112 Z"
+        fill="#0D4BFF"
+      />
+      <path
+        d="M1618 424 Q1618 462 1656 462 Q1618 462 1618 500 Q1618 462 1580 462 Q1618 462 1618 424 Z"
+        fill="#FFFFFF"
+        fill-opacity="0.9"
+      />
+      <path
+        d="M1260 156 Q1260 180 1284 180 Q1260 180 1260 204 Q1260 180 1236 180 Q1260 180 1260 156 Z"
+        fill="#C8B080"
+        fill-opacity="0.82"
+      />
+
+      <!-- 8. 锁定在网格交点上的克莱因蓝微方块 ■ 与刻度标尺 |||||| -->
+      <g fill="#1956FF">
+        <rect x="713" y="353" width="14" height="14" />
+        <rect x="1073" y="173" width="14" height="14" />
+        <rect x="893" y="1073" width="14" height="14" />
+        <rect x="1433" y="1073" width="14" height="14" />
+        <rect x="1793" y="713" width="12" height="12" fill-opacity="0.75" />
+      </g>
+      <g stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1.2">
+        <line x1="200" y1="176" x2="200" y2="184" />
+        <line x1="210" y1="176" x2="210" y2="184" />
+        <line x1="220" y1="176" x2="220" y2="184" />
+        <line x1="230" y1="176" x2="230" y2="184" />
+        <line x1="240" y1="176" x2="240" y2="184" />
+      </g>
+    </svg>
+
+    <!-- 精准阅读区暗幕：保护左右文字清晰锐利，同时不遮挡周边平面构成元素 -->
+    <div class="bg-veil"></div>
+  </div>
+
+  <!-- 整屏应用壳：桌面端一屏定格，移动端自然顺排 -->
+  <div class="page-shell">
+    <!-- =========================================================
+         顶部极简导航条 (Header)
+         ========================================================= -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./" class="brand" aria-label="智慧小咸鱼主页">
+          <span class="brand-mark" aria-hidden="true">
+            <!-- 白色纯色小鱼 + 圆点眼睛 专属徽标 -->
+            <svg class="brand-fish" viewBox="0 0 28 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M26.5 8 C23.6 3.6 18.2 2.2 12.8 3.2 C10.4 3.7 8.4 5 6.8 6.4 L1.5 2.4 C2.9 4.7 3.7 6.4 4.2 8 C3.7 9.6 2.9 11.3 1.5 13.6 L6.8 9.6 C8.4 11 10.4 12.3 12.8 12.8 C18.2 13.8 23.6 12.4 26.5 8 Z"
+                fill="#FFFFFF"
+              />
+              <circle cx="21.4" cy="7.2" r="1.25" fill="#07090F" />
+            </svg>
+            <span class="brand-mark-dot"></span>
+          </span>
+          <span class="brand-label">
+            <span class="brand-id">INTELLIGENTSALTYFISH</span>
+            <span class="brand-sub">PERSONAL DOSSIER</span>
+          </span>
+        </a>
+
+        <!-- GitHub 主页链接 -->
+        <a
+          href="https://github.com/intelligentsaltyfish-0818"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nav-github"
+        >
+          <span>GITHUB</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         核心单屏分栏舞台 (Left: 个人序幕 | Right: 项目 · 笔记 · 作品集)
+         ========================================================= -->
+    <main class="stage">
+      <div class="container stage-grid">
+        <!-- 左侧：克制留白的个人主视觉区（直接以底图星轨为天然宇宙光环） -->
+        <section class="profile-pane" aria-label="个人简介">
+          <div class="profile-content">
+            <!-- 圆形头像（香槟金细环 + 顶部圆点装饰，呼应导航标识） -->
+            <div class="profile-avatar">
+              <div class="avatar-ring" aria-hidden="true">
+                <span class="avatar-dot avatar-dot--gold"></span>
+                <span class="avatar-dot avatar-dot--klein"></span>
+              </div>
+              <div class="avatar-frame">
+                <img src="assets/avatar.jpg" alt="智慧小咸鱼的头像" />
+              </div>
+            </div>
+
+            <h1 class="profile-title">
+              <span class="profile-title-cn">智慧小咸鱼</span>
+              <span class="profile-title-en">Intelligent Salty Fish</span>
+            </h1>
+
+            <div class="profile-ornament" aria-hidden="true">
+              <span class="ornament-line"></span>
+              <!-- 纯色几何小鱼（菱形鱼身 + 几何三角尾） -->
+              <svg class="fish-icon fish-icon--klein" viewBox="0 0 24 12" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1.5 2.2 L7.2 6 L1.5 9.8 Z M6.8 6 L14.6 1.6 L22.5 6 L14.6 10.4 Z" fill="currentColor" />
+              </svg>
+              <span class="ornament-line"></span>
+            </div>
+
+            <!-- 个人简介：日后只需直接修改这段文字 -->
+            <p class="profile-bio">
+              你好，我是智慧小咸鱼（也可以叫我咸鱼），北京大学计算机系本科生。在代码逻辑的秩序与平面视觉的诗意之间游走，这里收录我正在构建的小项目、零散的技术笔记，以及偶尔落笔的随笔与绘画。
+            </p>
+          </div>
+        </section>
+
+        <!-- 中间精密分隔竖线（仅桌面端显示） -->
+        <div class="stage-divider" aria-hidden="true">
+          <span class="divider-mark">+</span>
+          <span class="divider-line"></span>
+          <svg class="fish-icon fish-icon--gold" viewBox="0 0 24 12" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1.5 2.2 L7.2 6 L1.5 9.8 Z M6.8 6 L14.6 1.6 L22.5 6 L14.6 10.4 Z" fill="currentColor" />
+          </svg>
+          <span class="divider-line"></span>
+          <span class="divider-mark">+</span>
+        </div>
+
+        <!-- 右侧：整洁分页陈列区（项目 / 笔记 / 作品集） -->
+        <section class="showcase-pane" aria-label="内容陈列">
+          <!-- 顶部切换目录栏 -->
+          <div class="tab-bar" role="tablist" aria-label="板块切换">
+            <button
+              class="tab-btn is-active"
+              type="button"
+              role="tab"
+              id="tab-projects"
+              aria-selected="true"
+              aria-controls="panel-projects"
+              data-tab="projects"
+            >
+              <span class="tab-num">01</span>
+              <span class="tab-label">项目</span>
+              <span class="tab-en">PROJECTS</span>
+            </button>
+
+            <button
+              class="tab-btn"
+              type="button"
+              role="tab"
+              id="tab-notes"
+              aria-selected="false"
+              aria-controls="panel-notes"
+              data-tab="notes"
+            >
+              <span class="tab-num">02</span>
+              <span class="tab-label">笔记</span>
+              <span class="tab-en">NOTES</span>
+            </button>
+
+            <button
+              class="tab-btn"
+              type="button"
+              role="tab"
+              id="tab-gallery"
+              aria-selected="false"
+              aria-controls="panel-gallery"
+              data-tab="gallery"
+            >
+              <span class="tab-num">03</span>
+              <span class="tab-label">作品集</span>
+              <span class="tab-en">ARTWORK</span>
+            </button>
+          </div>
+
+          <!-- 右侧内容面板容器（内部可平滑滚动，防止日后内容增多撑爆屏幕） -->
+          <div class="tab-panels">
+            <!-- ==================== 面板 01：个人项目（编目式极简排版：课程作业 / 兴趣项目） ==================== -->
+            <div
+              class="tab-panel is-active"
+              id="panel-projects"
+              role="tabpanel"
+              aria-labelledby="tab-projects"
+              data-panel="projects"
+            >
+              <!-- 模块一：课程作业 -->
+              <div class="work-group">
+                <div class="work-group-head">
+                  <span class="work-group-title">课程作业</span>
+                  <span class="work-group-en mono-text">COURSEWORK</span>
+                </div>
+
+                <div class="work-list">
+                  <!-- 项目 01：Meowthm -->
+                  <a
+                    href="https://github.com/Tkorp1/Meowthm"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="work-row"
+                  >
+                    <span class="work-num mono-text">01</span>
+                    <div class="work-main">
+                      <div class="work-title-line">
+                        <h2 class="work-title">Meowthm</h2>
+                      </div>
+                      <p class="work-desc">程序设计实习大作业 · 合作开发的音乐节奏游戏</p>
+                    </div>
+                    <div class="work-side">
+                      <span class="work-meta mono-text">C++ / Qt · 组员</span>
+                      <span class="work-arrow" aria-hidden="true">↗</span>
+                    </div>
+                  </a>
+
+                  <!-- 项目 02：「神秘」与认知边界 -->
+                  <a
+                    href="https://github.com/LHS183019/AIArt"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="work-row"
+                  >
+                    <span class="work-num mono-text">02</span>
+                    <div class="work-main">
+                      <div class="work-title-line">
+                        <h2 class="work-title">「神秘」与认知边界</h2>
+                      </div>
+                      <p class="work-desc">AI Art 课程大作业 · 3D 展厅策展项目</p>
+                    </div>
+                    <div class="work-side">
+                      <span class="work-meta mono-text">3D 策展 · 组长</span>
+                      <span class="work-arrow" aria-hidden="true">↗</span>
+                    </div>
+                  </a>
+
+                  <!-- 项目 03：喵早八 / the-8-am-zoomies -->
+                  <a
+                    href="https://github.com/Schi2oid/the-8-am-zoomies"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="work-row"
+                  >
+                    <span class="work-num mono-text">03</span>
+                    <div class="work-main">
+                      <div class="work-title-line">
+                        <h2 class="work-title">喵早八</h2>
+                        <span class="work-sub-en">the-8-am-zoomies</span>
+                      </div>
+                      <p class="work-desc">电子游戏通论大作业 · 小小小游戏 demo 的 demo，主要负责像素美术</p>
+                    </div>
+                    <div class="work-side">
+                      <span class="work-meta mono-text">像素美术 · 组员</span>
+                      <span class="work-arrow" aria-hidden="true">↗</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+
+              <!-- 模块二：兴趣项目 -->
+              <div class="work-group">
+                <div class="work-group-head">
+                  <span class="work-group-title">兴趣项目</span>
+                  <span class="work-group-en mono-text">SIDE PROJECTS</span>
+                </div>
+
+                <div class="work-list">
+                  <!-- 项目 04：CyberPet -->
+                  <a
+                    href="https://github.com/intelligentsaltyfish-0818/CyberPet"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="work-row"
+                  >
+                    <span class="work-num mono-text">04</span>
+                    <div class="work-main">
+                      <div class="work-title-line">
+                        <h2 class="work-title">CyberPet</h2>
+                        <span class="work-status mono-text">WIP</span>
+                      </div>
+                      <p class="work-desc">一个还没做完的桌面宠物小项目，慢慢填坑中</p>
+                    </div>
+                    <div class="work-side">
+                      <span class="work-meta mono-text">Python / PyQt6</span>
+                      <span class="work-arrow" aria-hidden="true">↗</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+
+              <div class="panel-footnote">
+                <a
+                  href="https://github.com/intelligentsaltyfish-0818"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="footnote-link"
+                >
+                  全部开源仓库 →
+                </a>
+              </div>
+            </div>
+
+            <!-- ==================== 面板 02：笔记与随笔（极简单行：序号 + 标题 + 日期） ==================== -->
+            <div
+              class="tab-panel"
+              id="panel-notes"
+              role="tabpanel"
+              aria-labelledby="tab-notes"
+              data-panel="notes"
+              hidden
+            >
+              <div class="notes-list">
+                <!-- 笔记条目 01 -->
+                <article
+                  class="note-item modal-trigger"
+                  tabindex="0"
+                  role="button"
+                  data-code="NOTE.01"
+                  data-type="CODE // 代码笔记"
+                  data-date="2026.11"
+                  data-title="在 Qt 中实现高精度音频节拍同步的一点笔记"
+                  data-body="记录开发 Meowthm 时处理音频播放时钟与帧渲染偏差的思路：以音频硬件时钟作为基准时间源，避免单纯依赖 QTimer 带来的累计漂移，并保持判定窗口在不同刷新率下的一致性。（示例占位内容，后续可直接替换为你的真实文章或外部链接）"
+                >
+                  <span class="note-num mono-text">01</span>
+                  <h2 class="note-title">在 Qt 中实现高精度音频节拍同步的一点笔记</h2>
+                  <span class="note-date mono-text muted-text">2026.11</span>
+                </article>
+
+                <!-- 笔记条目 02 -->
+                <article
+                  class="note-item modal-trigger"
+                  tabindex="0"
+                  role="button"
+                  data-code="NOTE.02"
+                  data-type="ESSAY // 随笔"
+                  data-date="2026.10"
+                  data-title="为什么迷恋「克制的秩序」：平面排版与游戏 UI 漫谈"
+                  data-body="从瑞士国际主义平面风格到明日方舟视觉企划：当大量留白、严格网格遇上极少数高饱和色彩与精微的辅助线时，画面会同时产生「简洁」与「丰沛细节」的奇妙张力。（示例占位内容，后续可自由替换为你的随笔）"
+                >
+                  <span class="note-num mono-text">02</span>
+                  <h2 class="note-title">为什么迷恋「克制的秩序」：平面排版与游戏 UI 漫谈</h2>
+                  <span class="note-date mono-text muted-text">2026.10</span>
+                </article>
+
+                <!-- 笔记条目 03 -->
+                <article
+                  class="note-item modal-trigger"
+                  tabindex="0"
+                  role="button"
+                  data-code="NOTE.03"
+                  data-type="CODE // 踩坑记录"
+                  data-date="2026.09"
+                  data-title="PyQt6 透明无边框窗口与鼠标穿透踩坑记录"
+                  data-body="开发 CyberPet 桌面宠物时遇到的跨平台窗口置顶、抗锯齿透明背景与拖拽交互细节整理，方便以后写桌面小工具随时查阅。（示例占位内容，欢迎随时替换或扩充）"
+                >
+                  <span class="note-num mono-text">03</span>
+                  <h2 class="note-title">PyQt6 透明无边框窗口与鼠标穿透踩坑记录</h2>
+                  <span class="note-date mono-text muted-text">2026.09</span>
+                </article>
+              </div>
+            </div>
+
+            <!-- ==================== 面板 03：作品集 / 绘画 ==================== -->
+            <div
+              class="tab-panel"
+              id="panel-gallery"
+              role="tabpanel"
+              aria-labelledby="tab-gallery"
+              data-panel="gallery"
+              hidden
+            >
+              <div class="gallery-grid">
+                <!-- 画作展位 01 -->
+                <article
+                  class="art-card modal-trigger"
+                  tabindex="0"
+                  role="button"
+                  data-code="ART.01"
+                  data-type="ARTWORK // 绘画"
+                  data-date="2026.12"
+                  data-title="未命名画作展位 · 克莱因蓝研究"
+                  data-body="这里是为你预留的绘画展位。日后你只需把自己的画作放进 assets/ 文件夹，并替换 index.html 中对应的占位 SVG 为 <img src='assets/你的画作.jpg' alt='标题' /> 即可优雅展示。"
+                >
+                  <div class="art-frame">
+                    <!-- 日后替换为：<img src="assets/art-01.jpg" alt="画作标题" /> -->
+                    <svg viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <rect width="300" height="200" fill="#F2F4F8" />
+                      <circle cx="150" cy="100" r="56" stroke="#002FA7" stroke-width="1.2" stroke-dasharray="4 5" />
+                      <circle cx="150" cy="100" r="28" fill="#002FA7" />
+                      <circle cx="178" cy="72" r="9" fill="#B09768" />
+                      <line x1="36" y1="100" x2="264" y2="100" stroke="#111318" stroke-opacity="0.2" />
+                    </svg>
+                  </div>
+                  <div class="art-caption">
+                    <div class="art-meta">
+                      <span class="mono-text gold-text">ART.01</span>
+                      <span class="mono-text muted-text">2026.12</span>
+                    </div>
+                    <h2 class="art-title">未命名画作展位 · 克莱因蓝研究</h2>
+                  </div>
+                </article>
+
+                <!-- 画作展位 02 -->
+                <article
+                  class="art-card modal-trigger"
+                  tabindex="0"
+                  role="button"
+                  data-code="ART.02"
+                  data-type="ARTWORK // 平面练习"
+                  data-date="2026.11"
+                  data-title="未命名画作展位 · 几何构成"
+                  data-body="第二张绘画或平面设计作品占位。你可以放速写、插画、摄影或平面排版练习，保持统一的浅色画廊装裱风格。"
+                >
+                  <div class="art-frame">
+                    <!-- 日后替换为：<img src="assets/art-02.jpg" alt="画作标题" /> -->
+                    <svg viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <rect width="300" height="200" fill="#14171F" />
+                      <rect x="96" y="42" width="108" height="116" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1" />
+                      <rect x="114" y="58" width="72" height="84" fill="#002FA7" fill-opacity="0.85" />
+                      <circle cx="204" cy="42" r="10" fill="#B09768" />
+                      <line x1="48" y1="158" x2="252" y2="158" stroke="#B09768" stroke-opacity="0.55" />
+                    </svg>
+                  </div>
+                  <div class="art-caption">
+                    <div class="art-meta">
+                      <span class="mono-text gold-text">ART.02</span>
+                      <span class="mono-text muted-text">2026.11</span>
+                    </div>
+                    <h2 class="art-title">未命名画作展位 · 几何构成</h2>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- =========================================================
+         底部极简墨黑页脚条 (Footer)
+         ========================================================= -->
+    <footer class="site-footer">
+      <div class="footer-accent-bar" aria-hidden="true"></div>
+      <div class="container footer-inner">
+        <span class="mono-text footer-copy">
+          © <span id="currentYear">2026</span> INTELLIGENTSALTYFISH · 智慧小咸鱼
+        </span>
+        <a
+          href="https://github.com/intelligentsaltyfish-0818"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link mono-text"
+        >
+          <span>GITHUB.COM/INTELLIGENTSALTYFISH-0818</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       笔记 / 作品详情预览弹窗 (Modal)
+       ========================================================= -->
+  <div class="modal-backdrop" id="detailModal" hidden aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div class="modal-meta">
+          <span class="mono-text gold-text" id="modalCode">NOTE.01</span>
+          <span class="mono-text" id="modalType">ARCHIVE</span>
+          <span class="mono-text muted-text" id="modalDate">2026</span>
+        </div>
+        <button class="modal-close" id="modalClose" type="button" aria-label="关闭弹窗">
+          ESC ×
+        </button>
+      </div>
+      <h3 class="modal-title" id="modalTitle">标题</h3>
+      <div class="modal-divider" aria-hidden="true"></div>
+      <p class="modal-body" id="modalBody">内容</p>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
