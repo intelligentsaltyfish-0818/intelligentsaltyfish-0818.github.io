@@ -835,11 +835,11 @@ svg {
   flex-shrink: 0;
 }
 
-/* -------------------- 面板 03：作品集画廊 -------------------- */
+/* -------------------- 面板 03：作品集画廊（三列等高分组展陈） -------------------- */
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .art-card {
@@ -848,44 +848,80 @@ svg {
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border);
   cursor: pointer;
+  display: flex;
+  flex-direction: column;
   transition: border-color 0.28s var(--ease-architectural), transform 0.28s var(--ease-architectural), box-shadow 0.28s var(--ease-architectural);
 }
 
 .art-card:hover,
 .art-card:focus-visible {
   border-color: var(--klein-bright);
-  transform: translateY(-2px);
-  box-shadow: 0 14px 32px -16px rgba(0, 56, 216, 0.55);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px -18px rgba(0, 56, 216, 0.6);
   outline: none;
 }
 
 .art-frame {
-  padding: 12px 12px 0;
+  position: relative;
+  margin: 10px 10px 0;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background-color: #0B0E17;
 }
 
-.art-frame img,
-.art-frame svg {
+.art-frame--light {
+  background-color: #FFFFFF;
+}
+
+.art-frame--dark {
+  background-color: #000000;
+}
+
+.art-frame img {
   width: 100%;
-  aspect-ratio: 3 / 2;
+  height: 100%;
   object-fit: cover;
-  border: 1px solid var(--border);
+  transition: transform 0.4s var(--ease-architectural);
+}
+
+.art-frame--light img {
+  object-fit: contain;
+  padding: 6px;
+}
+
+.art-card:hover .art-frame img {
+  transform: scale(1.04);
+}
+
+/* 多图组图右上角香槟金计数角标 */
+.art-series-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 7px;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  background-color: rgba(7, 9, 15, 0.84);
+  border: 1px solid rgba(200, 176, 128, 0.65);
+  color: var(--gold-light);
 }
 
 .art-caption {
-  padding: 14px 16px 16px;
+  padding: 12px 14px 14px;
 }
 
 .art-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .art-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 1.06rem;
+  font-size: 1.02rem;
   font-weight: 600;
   color: #FFFFFF;
   line-height: 1.35;
@@ -954,17 +990,18 @@ svg {
 }
 
 /* --------------------------------------------------------------------------
-   9. 详情预览弹窗 (Modal — 深空磨砂玻璃)
+   9. 作品集大图灯箱预览弹窗 (Lightbox Modal)
    -------------------------------------------------------------------------- */
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background-color: rgba(3, 5, 10, 0.76);
-  backdrop-filter: blur(8px);
+  background-color: rgba(3, 5, 10, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   display: grid;
   place-items: center;
-  padding: 24px;
+  padding: 20px;
 }
 
 .modal-backdrop[hidden] {
@@ -972,12 +1009,12 @@ svg {
 }
 
 .modal-panel {
-  width: min(100%, 560px);
+  width: min(100%, 720px);
   background-color: var(--surface);
   border: 1px solid var(--border-strong);
   border-top: 3px solid var(--klein-bright);
-  padding: 26px 30px 30px;
-  box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.72);
+  padding: 20px 24px 24px;
+  box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.78);
 }
 
 .modal-header {
@@ -990,8 +1027,17 @@ svg {
 
 .modal-meta {
   display: flex;
+  align-items: baseline;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+.lightbox-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #FFFFFF;
 }
 
 .modal-close {
@@ -1001,6 +1047,7 @@ svg {
   padding: 4px 10px;
   border: 1px solid var(--border-strong);
   color: var(--text-secondary);
+  flex-shrink: 0;
 }
 
 .modal-close:hover {
@@ -1008,26 +1055,86 @@ svg {
   color: #FFFFFF;
 }
 
-.modal-title {
-  margin: 0 0 14px;
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1.35;
+.lightbox-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #06080E;
+  border: 1px solid var(--border);
+  min-height: 280px;
+  padding: 12px;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: 62dvh;
+  object-fit: contain;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background-color: rgba(7, 9, 15, 0.78);
+  border: 1px solid var(--border-strong);
   color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  transition: background-color 0.22s var(--ease-architectural), border-color 0.22s var(--ease-architectural);
 }
 
-.modal-divider {
-  height: 1px;
-  background-color: var(--border);
-  margin-bottom: 16px;
+.lightbox-nav[hidden] {
+  display: none;
 }
 
-.modal-body {
-  margin: 0;
-  font-size: 0.93rem;
-  color: var(--text-secondary);
-  line-height: 1.85;
+.lightbox-nav:hover {
+  background-color: var(--klein-blue);
+  border-color: var(--klein-bright);
+}
+
+.lightbox-prev {
+  left: 12px;
+}
+
+.lightbox-next {
+  right: 12px;
+}
+
+.lightbox-thumbs {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.lightbox-thumbs[hidden] {
+  display: none;
+}
+
+.lightbox-thumb {
+  width: 54px;
+  height: 54px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  opacity: 0.55;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.lightbox-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lightbox-thumb.is-active,
+.lightbox-thumb:hover {
+  opacity: 1;
+  border-color: var(--klein-bright);
 }
 
 /* --------------------------------------------------------------------------

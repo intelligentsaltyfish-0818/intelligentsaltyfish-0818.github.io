@@ -491,7 +491,7 @@
               </div>
             </div>
 
-            <!-- ==================== 面板 03：作品集 / 绘画 ==================== -->
+            <!-- ==================== 面板 03：作品集 / 绘画（按文件夹分组展示） ==================== -->
             <div
               class="tab-panel"
               id="panel-gallery"
@@ -501,63 +501,67 @@
               hidden
             >
               <div class="gallery-grid">
-                <!-- 画作展位 01 -->
+                <!-- 作品组 01：攻攻攻攻攻城狮 -->
                 <article
-                  class="art-card modal-trigger"
+                  class="art-card gallery-trigger"
                   tabindex="0"
                   role="button"
                   data-code="ART.01"
-                  data-type="ARTWORK // 绘画"
-                  data-date="2026.12"
-                  data-title="未命名画作展位 · 克莱因蓝研究"
-                  data-body="这里是为你预留的绘画展位。日后你只需把自己的画作放进 assets/ 文件夹，并替换 index.html 中对应的占位 SVG 为 <img src='assets/你的画作.jpg' alt='标题' /> 即可优雅展示。"
+                  data-title="攻攻攻攻攻城狮"
+                  data-images="assets/gallery/gongchengshi-01.jpg"
                 >
-                  <div class="art-frame">
-                    <!-- 日后替换为：<img src="assets/art-01.jpg" alt="画作标题" /> -->
-                    <svg viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                      <rect width="300" height="200" fill="#F2F4F8" />
-                      <circle cx="150" cy="100" r="56" stroke="#002FA7" stroke-width="1.2" stroke-dasharray="4 5" />
-                      <circle cx="150" cy="100" r="28" fill="#002FA7" />
-                      <circle cx="178" cy="72" r="9" fill="#B09768" />
-                      <line x1="36" y1="100" x2="264" y2="100" stroke="#111318" stroke-opacity="0.2" />
-                    </svg>
+                  <div class="art-frame art-frame--light">
+                    <img src="assets/gallery/gongchengshi-01.jpg" alt="攻攻攻攻攻城狮" loading="lazy" />
                   </div>
                   <div class="art-caption">
                     <div class="art-meta">
                       <span class="mono-text gold-text">ART.01</span>
-                      <span class="mono-text muted-text">2026.12</span>
+                      <span class="mono-text muted-text">01 PIC</span>
                     </div>
-                    <h2 class="art-title">未命名画作展位 · 克莱因蓝研究</h2>
+                    <h2 class="art-title">攻攻攻攻攻城狮</h2>
                   </div>
                 </article>
 
-                <!-- 画作展位 02 -->
+                <!-- 作品组 02：洞&丝相关（3张组图，点击可左右翻页浏览） -->
                 <article
-                  class="art-card modal-trigger"
+                  class="art-card art-card--series gallery-trigger"
                   tabindex="0"
                   role="button"
                   data-code="ART.02"
-                  data-type="ARTWORK // 平面练习"
-                  data-date="2026.11"
-                  data-title="未命名画作展位 · 几何构成"
-                  data-body="第二张绘画或平面设计作品占位。你可以放速写、插画、摄影或平面排版练习，保持统一的浅色画廊装裱风格。"
+                  data-title="洞&amp;丝相关"
+                  data-images="assets/gallery/dongsi-01.jpg|assets/gallery/dongsi-02.jpg|assets/gallery/dongsi-03.jpg"
                 >
-                  <div class="art-frame">
-                    <!-- 日后替换为：<img src="assets/art-02.jpg" alt="画作标题" /> -->
-                    <svg viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                      <rect width="300" height="200" fill="#14171F" />
-                      <rect x="96" y="42" width="108" height="116" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1" />
-                      <rect x="114" y="58" width="72" height="84" fill="#002FA7" fill-opacity="0.85" />
-                      <circle cx="204" cy="42" r="10" fill="#B09768" />
-                      <line x1="48" y1="158" x2="252" y2="158" stroke="#B09768" stroke-opacity="0.55" />
-                    </svg>
+                  <div class="art-frame art-frame--dark">
+                    <img src="assets/gallery/dongsi-01.jpg" alt="洞&amp;丝相关" loading="lazy" />
+                    <span class="art-series-badge mono-text">03 PICS</span>
                   </div>
                   <div class="art-caption">
                     <div class="art-meta">
                       <span class="mono-text gold-text">ART.02</span>
-                      <span class="mono-text muted-text">2026.11</span>
+                      <span class="mono-text muted-text">SERIES · 03</span>
                     </div>
-                    <h2 class="art-title">未命名画作展位 · 几何构成</h2>
+                    <h2 class="art-title">洞&amp;丝相关</h2>
+                  </div>
+                </article>
+
+                <!-- 作品组 03：古早画作 -->
+                <article
+                  class="art-card gallery-trigger"
+                  tabindex="0"
+                  role="button"
+                  data-code="ART.03"
+                  data-title="古早画作"
+                  data-images="assets/gallery/guzao-01.jpg"
+                >
+                  <div class="art-frame">
+                    <img src="assets/gallery/guzao-01.jpg" alt="古早画作" loading="lazy" />
+                  </div>
+                  <div class="art-caption">
+                    <div class="art-meta">
+                      <span class="mono-text gold-text">ART.03</span>
+                      <span class="mono-text muted-text">01 PIC</span>
+                    </div>
+                    <h2 class="art-title">古早画作</h2>
                   </div>
                 </article>
               </div>
@@ -590,23 +594,28 @@
   </div>
 
   <!-- =========================================================
-       笔记 / 作品详情预览弹窗 (Modal)
+       作品集大图灯箱预览弹窗 (Lightbox Modal — 支持单图与多图组翻页)
        ========================================================= -->
-  <div class="modal-backdrop" id="detailModal" hidden aria-hidden="true">
-    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" id="lightboxModal" hidden aria-hidden="true">
+    <div class="modal-panel lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
       <div class="modal-header">
         <div class="modal-meta">
-          <span class="mono-text gold-text" id="modalCode">NOTE.01</span>
-          <span class="mono-text" id="modalType">ARCHIVE</span>
-          <span class="mono-text muted-text" id="modalDate">2026</span>
+          <span class="mono-text gold-text" id="lightboxCode">ART.01</span>
+          <h3 class="lightbox-title" id="lightboxTitle">作品标题</h3>
+          <span class="mono-text muted-text" id="lightboxCounter">1 / 1</span>
         </div>
-        <button class="modal-close" id="modalClose" type="button" aria-label="关闭弹窗">
+        <button class="modal-close" id="lightboxClose" type="button" aria-label="关闭大图预览">
           ESC ×
         </button>
       </div>
-      <h3 class="modal-title" id="modalTitle">标题</h3>
-      <div class="modal-divider" aria-hidden="true"></div>
-      <p class="modal-body" id="modalBody">内容</p>
+
+      <div class="lightbox-stage">
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="上一张" hidden>←</button>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="下一张" hidden>→</button>
+      </div>
+
+      <div class="lightbox-thumbs" id="lightboxThumbs" hidden></div>
     </div>
   </div>
 
