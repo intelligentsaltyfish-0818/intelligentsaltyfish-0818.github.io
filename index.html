@@ -491,7 +491,7 @@
               </div>
             </div>
 
-            <!-- ==================== 面板 03：作品集 / 绘画（按文件夹分组展示） ==================== -->
+            <!-- ==================== 面板 03：作品集 / 绘画（画集式水平翻页展台） ==================== -->
             <div
               class="tab-panel"
               id="panel-gallery"
@@ -500,70 +500,89 @@
               data-panel="gallery"
               hidden
             >
-              <div class="gallery-grid">
-                <!-- 作品组 01：攻攻攻攻攻城狮 -->
-                <article
-                  class="art-card gallery-trigger"
-                  tabindex="0"
-                  role="button"
-                  data-code="ART.01"
-                  data-title="攻攻攻攻攻城狮"
-                  data-images="assets/gallery/gongchengshi-01.jpg"
-                >
-                  <div class="art-frame art-frame--light">
-                    <img src="assets/gallery/gongchengshi-01.jpg" alt="攻攻攻攻攻城狮" loading="lazy" />
-                  </div>
-                  <div class="art-caption">
-                    <div class="art-meta">
-                      <span class="mono-text gold-text">ART.01</span>
-                      <span class="mono-text muted-text">01 PIC</span>
+              <div class="artbook" id="artbookCarousel" aria-roledescription="carousel" aria-label="作品集画册">
+                <!-- 水平展台：中间放大聚焦，左右两侧缩小露出相邻画页 -->
+                <div class="artbook-stage" id="artbookStage">
+                  <!-- 画页 01：攻攻攻攻攻城狮 -->
+                  <article
+                    class="art-card art-slide"
+                    tabindex="0"
+                    role="button"
+                    data-index="0"
+                    data-pos="center"
+                    data-code="ART.01"
+                    data-title="攻攻攻攻攻城狮"
+                    data-images="assets/gallery/gongchengshi-01.jpg"
+                  >
+                    <div class="art-frame art-frame--light">
+                      <img src="assets/gallery/gongchengshi-01.jpg" alt="攻攻攻攻攻城狮" loading="lazy" />
                     </div>
-                    <h2 class="art-title">攻攻攻攻攻城狮</h2>
-                  </div>
-                </article>
+                    <div class="art-caption">
+                      <div class="art-meta">
+                        <span class="mono-text gold-text">ART.01</span>
+                        <span class="mono-text muted-text">01 PIC</span>
+                      </div>
+                      <h2 class="art-title">攻攻攻攻攻城狮</h2>
+                    </div>
+                  </article>
 
-                <!-- 作品组 02：洞&丝相关（3张组图，点击可左右翻页浏览） -->
-                <article
-                  class="art-card art-card--series gallery-trigger"
-                  tabindex="0"
-                  role="button"
-                  data-code="ART.02"
-                  data-title="洞&amp;丝相关"
-                  data-images="assets/gallery/dongsi-01.jpg|assets/gallery/dongsi-02.jpg|assets/gallery/dongsi-03.jpg"
-                >
-                  <div class="art-frame art-frame--dark">
-                    <img src="assets/gallery/dongsi-01.jpg" alt="洞&amp;丝相关" loading="lazy" />
-                    <span class="art-series-badge mono-text">03 PICS</span>
-                  </div>
-                  <div class="art-caption">
-                    <div class="art-meta">
-                      <span class="mono-text gold-text">ART.02</span>
-                      <span class="mono-text muted-text">SERIES · 03</span>
+                  <!-- 画页 02：洞&丝相关（3张组图，点击中间卡可进灯箱翻阅） -->
+                  <article
+                    class="art-card art-slide"
+                    tabindex="0"
+                    role="button"
+                    data-index="1"
+                    data-pos="next"
+                    data-code="ART.02"
+                    data-title="洞&amp;丝相关"
+                    data-images="assets/gallery/dongsi-01.jpg|assets/gallery/dongsi-02.jpg|assets/gallery/dongsi-03.jpg"
+                  >
+                    <div class="art-frame art-frame--dark">
+                      <img src="assets/gallery/dongsi-01.jpg" alt="洞&amp;丝相关" loading="lazy" />
+                      <span class="art-series-badge mono-text">03 PICS</span>
                     </div>
-                    <h2 class="art-title">洞&amp;丝相关</h2>
-                  </div>
-                </article>
+                    <div class="art-caption">
+                      <div class="art-meta">
+                        <span class="mono-text gold-text">ART.02</span>
+                        <span class="mono-text muted-text">SERIES · 03</span>
+                      </div>
+                      <h2 class="art-title">洞&amp;丝相关</h2>
+                    </div>
+                  </article>
 
-                <!-- 作品组 03：古早画作 -->
-                <article
-                  class="art-card gallery-trigger"
-                  tabindex="0"
-                  role="button"
-                  data-code="ART.03"
-                  data-title="古早画作"
-                  data-images="assets/gallery/guzao-01.jpg"
-                >
-                  <div class="art-frame">
-                    <img src="assets/gallery/guzao-01.jpg" alt="古早画作" loading="lazy" />
-                  </div>
-                  <div class="art-caption">
-                    <div class="art-meta">
-                      <span class="mono-text gold-text">ART.03</span>
-                      <span class="mono-text muted-text">01 PIC</span>
+                  <!-- 画页 03：古早画作 -->
+                  <article
+                    class="art-card art-slide"
+                    tabindex="0"
+                    role="button"
+                    data-index="2"
+                    data-pos="prev"
+                    data-code="ART.03"
+                    data-title="古早画作"
+                    data-images="assets/gallery/guzao-01.jpg"
+                  >
+                    <div class="art-frame">
+                      <img src="assets/gallery/guzao-01.jpg" alt="古早画作" loading="lazy" />
                     </div>
-                    <h2 class="art-title">古早画作</h2>
+                    <div class="art-caption">
+                      <div class="art-meta">
+                        <span class="mono-text gold-text">ART.03</span>
+                        <span class="mono-text muted-text">01 PIC</span>
+                      </div>
+                      <h2 class="art-title">古早画作</h2>
+                    </div>
+                  </article>
+                </div>
+
+                <!-- 底部画册翻页控制栏 -->
+                <div class="artbook-controls">
+                  <button class="artbook-btn" id="artbookPrev" type="button" aria-label="上一组作品">←</button>
+                  <div class="artbook-progress">
+                    <span class="mono-text gold-text" id="artbookCounter">01 / 03</span>
+                    <div class="artbook-dots" id="artbookDots" aria-label="页码切换"></div>
                   </div>
-                </article>
+                  <button class="artbook-btn" id="artbookNext" type="button" aria-label="下一组作品">→</button>
+                </div>
               </div>
             </div>
           </div>
